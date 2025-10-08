@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Boletim Executivo</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 20px; }
+        h1, h2, h3 { color: #333; }
+        .chart { width: 40%; height: auto; margin: 0 auto 20px auto; display: block; }
+        .table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        .table th, .table td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        .table th { background-color: #f2f2f2; }
+        .anexo { margin-top: 50px; padding-top: 20px; border-top: 2px solid #333; }
+        .content { margin-left: 50px; }
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h1>Boletim Executivo</h1>
+
+        <h2></h2>
+        <p>{{ sumario | safe }}</p>
+
+        <h2>Gráfico das Importações</h2>
+        <p>{{ evolucao | safe }}</p>
+        <img src="{{ evolucao_desembolsos }}" class="chart" alt="Evolução dos Desembolsos">
+
+        <img src="{{ evolucao_linha }}" class="chart" alt="Evolução por Linha">
+
+        <!-- Inserção dos dados de 2025 logo abaixo do gráfico do frete -->
+        <div>
+            <h2>Dados Recentes das Importações (2025)</h2>
+            <p>{{ dados_2025 | safe }}</p>
+        </div>
+        
+        <h2>A Taxa Selic</h2>
+        <p>{{ projecoes | safe }}</p>
+        <img src="{{ projecoes }}" class="chart" alt="A Taxa Selic">
+        <p>{{ selic_efeitos | safe }}</p>
+<img src="{{ ibc_historico }}" class="chart" alt="IBC Histórico">
+        <h2>Conclusões</h2>
+        <p>{{ conclusoes | safe }}</p>
+
+        <div class="anexo">
+            <h2>Anexo Metodológico</h2>
+            <p>{{ metodologia | safe }}</p>
+        </div>
+    </div>
+</body>
+</html>
